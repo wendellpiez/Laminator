@@ -4,7 +4,7 @@ For a Laminator xMNML LAYER model, the Layer Assayer returns the range type subg
 
 A clean hierarchy is an OHCO (Ordered Hierarchy of Content Objects per Renear, Mylonas et al)
 
-For an arbitrary LMNL document, the assayer returns lists of range types that can be rendered together with no overlap.
+That is: for an arbitrary LMNL document, the assayer returns lists of range types that can be rendered together with no overlap.
 
 With this information, the assayer is also capable of configuring transformations that reduce the LMNL documents into hierarchies or XML representations, by filtering (or otherwise accommodating) range types found to overlap other range types.
 
@@ -54,5 +54,35 @@ But the irresistable pull of XML and XSLT exerted itself, and soon enough we wer
 
 The XML might be as performant (we still have much to learn) and it is arguably clearer to code to, because the 'region' object (with its multiple 'ranges') is more transparent and obvious.
 
+A region looks like this (the Milton sample):
+
+```
+<region xmlns="http://wendellpiez.com/ns/xMNML">
+  <ranges gi="excerpt" />
+  <ranges gi="s" />
+  <ranges gi="l" overlaps="phr np" />
+  <ranges gi="phr" overlaps="l np" />
+  <ranges gi="np" overlaps="l phr np" />
+</region>
+```
+
+This can be reduced to two regions showing no overlap:
+
+```
+<region xmlns="http://wendellpiez.com/ns/xMNML">
+  <ranges gi="excerpt" />
+  <ranges gi="s" />
+  <ranges gi="phr" />
+</region>
+<region xmlns="http://wendellpiez.com/ns/xMNML">
+  <ranges gi="excerpt" />
+  <ranges gi="s" />
+  <ranges gi="l" />
+</region>  
+```
+
+Notice the regions overlap one another, as they cover the entire document; they just show no overlap internally - each is an OHCO.
+
+`region` elements with no overlap can be rewritten: `<ohco ranges="excerpt s phr"/>` and `<ohco ranges="excerpt s l"/>`
 
 ---
