@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<region xmlns="http://wendellpiez.com/ns/xMNML">
+  <ranges gi="excerpt" />
+  <ranges gi="s" />
+  <ranges gi="l" overlaps="phr np" />
+  <ranges gi="phr" overlaps="l np" />
+  <ranges gi="np" overlaps="l phr np" />
+</region>
+

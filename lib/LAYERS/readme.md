@@ -1,6 +1,24 @@
 # LAYERS model
 
-back all this up with regression tests! :-)
+XSLTs and XProc pipelines implementing processing over LAYERS model
+
+providing for -
+
+-  XML in
+-  xMNML in (any MNML LMNL)
+-  xMNML out - often the best route to further serialization including XML serialization
+-  sawteeth (LMNL) out
+-  xMNML build - pipeline producing either xMNML or LMNL (sawteeth) - for using as a step
+-  merge-layers.xsl - basic so far, to be tested and tried
+
+Assaying LAYERS
+
+- Produces an OMO (Overlap Mapping Object) representation of a document
+- With functions to manipulate and assess
+  - specifically, a function to deliver feasible OHCO range type subsets
+ 
+---
+[old]
 
 TODO
   clean up for git, comment, readme, and commit current work

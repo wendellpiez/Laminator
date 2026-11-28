@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  stylesheet="ohco-assess.xsl">
+
+  
+  <x:scenario label="Producing Overlap Maps ('regions') from xMNML LAYERS">
+    <x:scenario label="... seeing a region in an XML format">
+      <x:context href="testing/Housekeeper144-146-LAYERS.xml"/>
+      <x:expect label="A region collecting ranges in an XML representation">
+        <region xmlns="http://wendellpiez.com/ns/xMNML">
+          <ranges gi="excerpt"/>
+          <ranges gi="s" overlaps="l"/>
+          <ranges gi="l" overlaps="s"/>
+        </region>
+      </x:expect>
+    </x:scenario>
+
+    <x:scenario
+      label="... seeing it as a map object, produced from a function on the LAYERS element">
+      <x:call function="mnml:LAYERS-region" xmlns:mnml="http://wendellpiez.com/ns/xMNML">
+        <x:param href="testing/Housekeeper144-146-LAYERS.xml" select="/*"/>
+      </x:call>
+      <x:expect label="A map object" select="map { 'excerpt': [  ], 'l': [ 's' ], 's': [ 'l' ] }"/>
+    </x:scenario>
+
+    <x:scenario label="... seeing the same, except produced by calling in mode 'survey-region'">
+      <x:context href="testing/Housekeeper144-146-LAYERS.xml" mode="survey-region" select="/*"/>
+      <x:expect label="A map object" select="map { 'excerpt': [  ], 'l': [ 's' ], 's': [ 'l' ] }"/>
+    </x:scenario>
+    
+    <x:scenario label="... again, for more complex example">
+      <x:context href="testing/PLfragment-LAYERS.xml"/>
+      <x:expect label="A region collecting ranges in an XML representation">
+        <region xmlns="http://wendellpiez.com/ns/xMNML">
+          <ranges gi="excerpt" />
+          <ranges gi="s" />
+          <ranges gi="l" overlaps="phr np" />
+          <ranges gi="phr" overlaps="l np" />
+          <ranges gi="np" overlaps="l phr np" />
+        </region>
+      </x:expect>
+    </x:scenario>
+    
+    <x:scenario label="... and as a map">
+      <x:call function="mnml:LAYERS-region" xmlns:mnml="http://wendellpiez.com/ns/xMNML">
+        <x:param href="testing/PLfragment-LAYERS.xml" select="/*"/>
+      </x:call>
+      <x:expect label="A map object" select='map{"excerpt":[],"np":["l","phr","np"],"l":["phr","np"],"s":[],"phr":["l","np"]}'/>
+    </x:scenario>
+  </x:scenario>
+
+  <x:scenario label="Processing the 'region' (map) object, as XML -">
+    <x:context>
+      <region xmlns="http://wendellpiez.com/ns/xMNML">
+        <ranges gi="excerpt" />
+        <ranges gi="s" />
+        <ranges gi="l" overlaps="phr np" />
+        <ranges gi="phr" overlaps="l np" />
+        <ranges gi="np" overlaps="l phr np" />
+      </region>
+    </x:context>
+
+    <x:scenario label="we can remove all ranges showing 'sibling rivalry' - ranges overlapping others of the same type">
+      <x:call template="remove-disruptors"/>
+      <x:expect label="... the region, sans the troublesome 'np' range family, with references to it">
+        <region xmlns="http://wendellpiez.com/ns/xMNML">
+          <ranges gi="excerpt" />
+          <ranges gi="s" />
+          <ranges gi="l" overlaps="phr" />
+          <ranges gi="phr" overlaps="l" />
+        </region>
+      </x:expect>      
+    </x:scenario>
+    
+    <x:scenario label="we can remove ranges by name, using a parameterized template">
+      <x:call template="remove-range-families">
+        <x:param name="removing" select="'s', 'l'" as="xs:string*" tunnel="true"/>
+      </x:call>
+      <x:expect label="the region without 's' or 'l' ranges">
+        <region xmlns="http://wendellpiez.com/ns/xMNML">
+          <ranges gi="excerpt" />
+          <ranges gi="phr" overlaps="np" />
+          <ranges gi="np" overlaps="phr np" />
+        </region>
+      </x:expect>
+    </x:scenario>
+    
+    <x:scenario label="and also keep them by name">
+      <x:call template="keep-range-families">
+        <x:param name="keeping" select="'excerpt', 's', 'phr', 'np'" as="xs:string*" tunnel="true"/>
+      </x:call>
+      <x:expect label="the region keeping only 'excerpt', 's', 'phr', 'np'">
+        <region xmlns="http://wendellpiez.com/ns/xMNML">
+          <ranges gi="excerpt" />
+          <ranges gi="s" />
+          <ranges gi="phr" overlaps="np" />
+          <ranges gi="np" overlaps="phr np" />
+        </region>
+      </x:expect>
+    </x:scenario>
+    
+    <x:scenario label="removing nothing returns the region unchanged">
+      <x:call template="remove-range-families">
+        <x:param name="removing" select="()" as="xs:string*" tunnel="true"/>
+      </x:call>
+      <x:expect label="the region unmodified">
+        <region xmlns="http://wendellpiez.com/ns/xMNML">
+          <ranges gi="excerpt" />
+          <ranges gi="s" />
+          <ranges gi="l" overlaps="phr np" />
+          <ranges gi="phr" overlaps="l np" />
+          <ranges gi="np" overlaps="l phr np" />
+        </region>
+      </x:expect>
+    </x:scenario>
+    
+    <x:scenario label="we can return all subgroups showing no overlap">
+      <x:call template="find-hierarchies"/>
+      <x:expect label="two regions, no overlap">
+        <region xmlns="http://wendellpiez.com/ns/xMNML">
+          <ranges gi="excerpt" />
+          <ranges gi="s" />
+          <ranges gi="phr" />
+        </region>
+        <region xmlns="http://wendellpiez.com/ns/xMNML">
+          <ranges gi="excerpt" />
+          <ranges gi="s" />
+          <ranges gi="l" />
+        </region>
+      </x:expect>
+    </x:scenario>
+
+    <x:scenario label="we can report them as arrays of names of range types" pending="when good to go"/>
+    
+  </x:scenario>
+  <x:scenario label="Examining 'regions' for hierarchy -">  
+  
+    <x:scenario label="A region showing overlaps">
+      <x:call function="mnml:is-an-OHCO" xmlns:mnml="http://wendellpiez.com/ns/xMNML">
+        <x:param name="region">
+          <region xmlns="http://wendellpiez.com/ns/xMNML">
+            <ranges gi="excerpt" />
+            <ranges gi="s" />
+            <ranges gi="l" overlaps="phr np" />
+            <ranges gi="phr" overlaps="l np" />
+            <ranges gi="np" overlaps="l phr np" />
+          </region>
+        </x:param>
+      </x:call>
+      
+      <x:expect label="... is not an OHCO" select="false()"/>      
+    </x:scenario>
+  
+  <x:scenario label="A region showing no overlaps">
+    <x:call function="mnml:is-an-OHCO" xmlns:mnml="http://wendellpiez.com/ns/xMNML">
+      <x:param name="region">
+        <region xmlns="http://wendellpiez.com/ns/xMNML">
+          <ranges gi="excerpt" />
+          <ranges gi="s" />
+          <ranges gi="phr" />
+        </region>
+      </x:param>
+    </x:call>
+    
+    <x:expect label="... is found to be an OHCO" select="true()"/>      
+  </x:scenario>
+
+    
+  </x:scenario>
+  
+</x:description>
