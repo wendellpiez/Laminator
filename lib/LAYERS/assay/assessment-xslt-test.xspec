@@ -50,7 +50,7 @@
     </x:scenario>
   </x:scenario>
 
-  <x:scenario label="Processing the 'region' (map) object, as XML -">
+  <x:scenario label="Processing the 'region' element, as XML -">
     <x:context>
       <region xmlns="http://wendellpiez.com/ns/xMNML">
         <ranges gi="excerpt" />

@@ -18,7 +18,7 @@
   <!--  
   TODO TESTING 20261127:
   
-  - XProc testing throughput
+  x XProc testing throughput
   - test a pathological case?
   [a} ... [z} ... {a] ... {z]
   
@@ -32,11 +32,7 @@
   <p:output port="result"/>
   
   <!-- Accepting any input, but expect no satisfaction from anything but a mnml:LAYERS instance-->
-  
-  
-  <!-- TODO: xspec to show any other input returns its source, unchanged -->
-  
-  
+    
   <p:identity name="layers"/>
   
   <!-- Producing a mnml:region -->
