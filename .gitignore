@@ -6,6 +6,7 @@ punchlist.md
 
 # Presumed to be HTML reports
 xspec/*.html
+*-result.html
 
 # scratch folders
 old/
