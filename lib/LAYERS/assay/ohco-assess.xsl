@@ -226,6 +226,7 @@ build XSpecs
 
   <xsl:mode name="region-as-ohco"/>
   
+  <!-- Gives defective results on unexpanded regions b/c not detecting potential alternatives: any overlaps cancel each other -->
   <xsl:template match="region" mode="region-as-ohco" as="element(mnml:ohco)">
     <ohco ranges="{ ranges[empty(@overlaps)]/@gi => string-join(' ') }"/>
   </xsl:template>

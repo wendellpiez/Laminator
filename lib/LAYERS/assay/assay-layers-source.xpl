@@ -27,7 +27,7 @@
     - produces results for inspection
     -->
   
-  <p:input port="source"/>
+  <p:input port="source" href="testing/PLfragment-LAYERS.xml"/>
   
   <p:output port="result"/>
   
@@ -36,7 +36,7 @@
   <p:identity name="layers"/>
   
   <!-- Producing a mnml:region -->
-  <p:xslt name="regions">
+  <p:xslt name="region">
     <p:with-input port="stylesheet" href="ohco-assess.xsl"/>
   </p:xslt>
   
@@ -46,19 +46,18 @@
   </p:xslt>
   
   <!-- Reducing these to OHCO elements - nb we could have a sequence here -->
-  <p:xslt name="ohco-elements" initial-mode="region-ohco">
+  <p:xslt name="ohco-elements" initial-mode="region-as-ohco">
     <p:with-input port="stylesheet" href="ohco-assess.xsl"/>
   </p:xslt>
   
-  <!-- Inserting them into the incoming document -->
-  <p:insert match="/mnml:LAYERS">
-    <p:with-input port="insertion" pipe="result@ohco-elements"/>
-    <p:with-input port="source"    pipe="result@layers"/>
+  <!-- Inserting two of these into the incoming document -->
+  <p:insert match="/mnml:LAYERS" position="first-child">
+    <p:with-input port="insertion">
+      <p:pipe step="ohco-elements" port="result"/>
+      <p:pipe step="region"        port="result"/>
+      </p:with-input>
+    <p:with-input port="source"    pipe="@layers"/>
   </p:insert>
   
-  <!-- Inserting the whole 'regions' map as well, for the record -->
-  <p:insert match="/mnml:LAYERS">
-    <p:with-input port="insertion" pipe="result@regions"/>
-  </p:insert>
   
 </p:declare-step>

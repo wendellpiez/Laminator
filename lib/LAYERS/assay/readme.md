@@ -89,6 +89,8 @@ This can be reduced (by operation of the Assayer) to two regions showing no over
 </region>  
 ```
 
+(Note: unlike the Frost example given above, this map for the Milton sample shows there is no overlap between `s` and `l` ranges, in the MNML source.)
+
 Notice that each of the regions is discrete and does not show if it overlaps any others (as they do in this instance). Overlap is a property of range sets (whether one or more types) when aggregated, not of range families or types themselves. (Of course a schema might stipulate differently, and relating these elements is also something easily done at a higher level.)
 
 For the same reason, no region contains `np` ranges, which in this example shows "sibling rivalry" ("self-overlap") - since somewhere an `np` overlaps another `np` (at least), they cannot be included together in a clean hierarchy (in this document).
