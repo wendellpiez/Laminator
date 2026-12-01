@@ -24,17 +24,19 @@ Also
 
 - ../lib/xMNML/in/sawtooth-syntax/DEMO-SAWTEETH.xpl
 
+Some XSpec tests are also provided. They require (at least) XSpec 4.2. These also serve as design documents for lower-level features.
+
 ## XProc file naming conventions
 
 An XProc file name in ALL CAPS is an indication that the XProc is designed to run standalone, with no runtime bindings required. Specifically, it is configured with all inputs and options, and probably produces results in the file system.
 
 A file (base) name ending `_source` indicates that it accepts a binding on an input port named 'source'.
 
-A lower-case name is probable a pipeline designed to be used as a module or component in higher-level runtimes (pipelines), although they are often also configured to run standalone, as self-tests.
+A lower-case name is probably a pipeline designed to be used as a module or component in higher-level runtimes (pipelines), although they are often also configured to run standalone, as self-tests.
 
 ## Play-driven Development (PDD)
 
-> Engineering is the art of deciding which decisions do not have to be made.
+> Engineering is the art of determining which decisions can be postponed.
 
 The current project should be considered engineering only in the sense that it takes the form of software, and building software is much like other kinds of building.
 
