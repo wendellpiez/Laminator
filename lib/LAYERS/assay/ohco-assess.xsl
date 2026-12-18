@@ -170,10 +170,10 @@ build XSpecs
   </xsl:function>
 
   <!-- Returns a list of regions as XPath arrays -->
-  <xsl:function name="mnml:find-hierachies" as="array(*)*">
+  <xsl:function name="mnml:find-hierarchies" as="array(*)*">
     <xsl:param name="region" as="element(mnml:region)"/>
     <xsl:variable name="found">
-    <xsl:apply-templates select="$region" mode="finding-hierarchies"/>
+      <xsl:apply-templates select="$region" mode="finding-hierarchies"/>
     </xsl:variable>
     <xsl:iterate select="$found">
       <xsl:sequence select="array { ./ranges/@gi/string(.) }"/>

@@ -24,7 +24,7 @@ Also
 
 - ../lib/xMNML/in/sawtooth-syntax/DEMO-SAWTEETH.xpl
 
-Some XSpec tests are also provided. They require (at least) XSpec 4.2. These also serve as design documents for lower-level features.
+Some XSpec tests are also provided. They require (at least) XSpec 4.1.2. These also serve as design documents for lower-level features.
 
 ## XProc file naming conventions
 
@@ -44,17 +44,18 @@ But if small can resemble great, this initiative can resemble engineering also i
 
 In most important respects it is more of an open laboratory experiment using unorthodox methods to produce results no one has asked for, which may be only *accidentally* revealing.
 
-As such, there is a large gap between what is offered here, and the kind of specification that could support a second interoperable implementation of the encoding scheme(s) recommended. That being said, while the gap is broad, a functional frame is there, and documents now in place, describing LMNL, MNML LMNL or the current effort (the Laminator code base), can be refined.
+As such, there is a notable gap between what is offered here, and the kind of specification that could support a second interoperable implementation of the encoding scheme(s) recommended. That being said, while the gap is broad, a functional frame is there, and documents now in place, describing LMNL, MNML LMNL or the current effort (the Laminator code base), can be refined.
 
-Play-driven development is the lightest-weight possible paradigm for a single developer working alone without supervision or much of a plan. Under PDD, testing is ad hoc and minimalistic, while at the same time no opportunity is allowed to slip by to save future labor -- and spare mystification -- by maintaining documentation and providing tests.
+Play-driven development is the lightest-weight possible paradigm for a single developer working alone without supervision or much of a plan. Under PDD, testing is ad hoc and minimalistic, while at the same time every opportunity is taken to save future pain -- and spare mystification -- by maintaining documentation and providing tests.
 
-What distinguishes PDD from behavior-driven or test-driven development is primarily that the first test is considered to be the application itself. While this presents the developer with a chicken/egg conundrum, if this is solved - if a demonstration can be conceived that can serve effectively (at least for practical purposes) as its own test - then this can become the germ of an "actual" application. (In reality, this is not really so easy and creates a higher-order design problem.)
+PDD can be distinguished from other test methodologies in its inversion of the usual recommended order. Building may start before specification or design is concluded or finalized, with minimal functional requirements addressed by a simple conceptual model. We always start with a use case, whether a demonstration or an external application. Harmonization and integration are achieved gradually, as opportunity allows: at least in principle, everything must be harmonized and integrated to be finished, but not until then. At the same time, each development initiative offers its own testing: depending on the case, external utilities and apparatus of specification, in the form of data transformations and pipelines, schemas and other tooling, may be introduced alongside demonstrations and core utilities. Tests may be internal to pipelines as well as externalized. For some core processes, more formal tests (pipelines or XSpec documents) describe expected behaviors as well as ensuring functionality. 
 
-The paradigm is the famous easy-bake oven, wherein actual muffins may be baked.
+Accordingly, applications and pipelines can generally "test themselves" (be tested in execution), while they may also have test scenarios available nearby. Mileage varies, but that is the point.
 
-Accordingly, applications and pipelines can generally "test themselves" (be tested in execution), while they may also have test scenarios available (if minimally documented) nearby. Mileage varies, but that is the point.
+Regression testing, under this simple plan, can be achieved by running any and all tests available, including both XSpect tests in place, and XProc pipelines designated and documented as tests, or serviceable as tests (by virtue of default bindings).
+
+The paradigm is the famous easy-bake oven, wherein actual muffins may be baked. For an operation working at a larger scale (whether more and more various users, developers, or data sets) better controls would be required, but as long as the only goal is testing out ideas of muffins and baking, this has its virtues.
 
 The idea is that PDD can be complemented by a more rigorous and disciplined approach to testing at such point as *confidence in the generality of LMNL itself* becomes a requirement -- probably because the number of LMNL (or MNML LMNL) implementations is growing. Until then, the Laminator's "proof" can be in the works it is capable of producing.
-
 -----
 20260904 with later revisions

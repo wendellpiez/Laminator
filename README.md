@@ -40,11 +40,17 @@ Lower-case file names are used for XProc pipelines that are designed to be run p
 A file name in upper case except with a lower-case suffix, typically `_source`, indicates that the pipeline is meant as a primary entry point, but that a binding on an input port, named `source` in this case, must be provided. An example is the pipeline that provides MNML LMNL syntax validation checking, 
 [lib/xMNML/in/sawtooth-syntax/MNML-WFCHECK-source.xpl](lib/MNML-WFCHECK-source.xpl), which serves as a wrapper for the component pipeline [lib/xMNML/in/sawtooth-syntax/mnml-lmnl_wf-check.xpl](lib/xMNML/in/sawtooth-syntax/mnml-lmnl_wf-check.xpl).
 
+## Needing help
+
+While this is a personal project [whose dividends are incalculable](https://github.com/wendellpiez/EpicMarkup), it is also a demonstration and possibly a model.
+
+What can be done with markup technologies? The doors are open. There is no need to rush.
+
 ## Prior work and acknowledgements
 
-At different times there have been LMNL processors, both partial and complete (if not always well tested), developed by Jeni Tennison, Gavin Nicol, Alex Czmiel, Gregor Middell, Paul Caton, John Cowan and others. (Please let me know if you should be on this list.) The current developer (Wendell Piez) participated in this work from its inception, presenting my own XSLT- and XProc-based implementation, [Luminescent](https://github.com/wendellpiez/Luminescent/tree/master), in 2012.
+At different times there have been LMNL processors, both partial and complete (if not always well tested), developed by Jeni Tennison, Gavin Nicol, Alex Czmiel, Gregor Middel, Paul Caton, John Cowan and others. (Please let me know if you should be on this list.) The current developer (Wendell Piez) participated in this work from its inception, presenting my own XSLT- and XProc-based implementation, [Luminescent](https://github.com/wendellpiez/Luminescent/tree/master), in 2012.
 
-LMNL was only one of a number of conceptual solutions offered to the "overlap problem" in XML, and their discoverers, advocates, and friendly critics have been as important to it as its direct contributors. These include C. M. Sperberg-McQueen; Claus Huitfeld; Steven J. DeRose; Patrick Durusau; Andreas Witt, Oliver Schonefeld and Maik Stührenberg; Fabio Vitali and associates; Allen Renear and associates (for work on the semantics of markup); Desmond Schmidt; Ronald Dekker and associates; and too many conferencers, students and colleagues to name.
+LMNL was only one of a number of conceptual solutions offered to the "overlap problem" in XML, and their discoverers, advocates, and friendly critics have been as important to it as its direct contributors. These include C. M. Sperberg-McQueen; Claus Huitfeld; Steven J. DeRose; Patrick Durusau; Andreas Witt, Oliver Schonefeld and Maik Stührenberg; Fabio Vitali and associates; Allen Renear and associates (for work on the semantics of markup); Desmond Schmidt; D. J. Birnbaum, Ronald Dekker and associates; and too many conferencers, students and colleagues to name.
 
 ## Prospectus - the Laminator
 
@@ -65,12 +71,14 @@ Laminator is a library of functions and utilities supporting MNML LMNL (syntax a
 In addition to parsing and serializing (reading and writing) LMNL syntax, the Laminator offers (or will offer):
 
 - Making LMNL (and xMNML) from XML
-- Merging of xMNML documents
-  - Scenarios include 'text alike' (matching on offsets) and 'text unalike' (matching in other ways)
+- Processing MNML LMNL documents
+  - Filtering, extraction and indexing
+  - Merging: including 'text alike' (matching on offsets) and 'text unalike' (matching in other ways)
   - Range inferencing - new ranges based on heuristics and analysis
+
 - Generating XML from MNML LMNL
   - Rebuilding hierarchies of interest
-  - 'Gracefully degrade' multiple concurrent hierarchies into XML-conventional notations (e.g. milestones)
+  - 'Gracefully degrade' multiple concurrent hierarchies into XML-conventional notations (e.g. milestones or segmented)
 - Validation and querying
   - Validation against xMNML rules to support process integrity
   - Schemas and constraint sets for documents showing overlap
